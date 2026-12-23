@@ -13,7 +13,7 @@ Research one question by splitting it into independent sub-questions, getting yo
 
 ## The two modes
 
-- **Stock mode (default)**: lanes run as Claude subagents, at most 2 in flight at a time, so lanes go out in small batches. Nothing beyond Claude Code is needed.
+- **Stock mode (default)**: lanes run as Claude subagents, all sent out at the same time. Nothing beyond Claude Code is needed.
 - **Ollama mode**: lanes and the fan-in run on Ollama Cloud models through the Track A drop folder. Claude keeps the split, the approval gate, verification and the report.
 
 The mode is chosen at run time. If `~/.claude/CLAUDE.md` has an "Ollama Cloud delegation" section, the skill loads `ollama_routing.md` and runs in Ollama mode. `--vanilla` forces stock mode even when that section exists.

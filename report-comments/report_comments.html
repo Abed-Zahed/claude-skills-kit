@@ -41,11 +41,11 @@
 #rcVer{color:var(--rc-mut);font-size:.8rem;font-weight:400}
 #rcList .rc-del{border:0;background:none;color:var(--rc-warn);padding:0 4px;font-size:.8rem;cursor:pointer}
 .rc-msg{font-size:.85rem;color:var(--rc-mut);margin:6px 0 0}
-.rc-changes{border-left:4px solid var(--warn,#9a5b00);background:var(--warnbg,#fff5e0);border-radius:8px;padding:10px 16px;margin:12px 0 20px}
+.rc-changes{border-left:4px solid var(--warn,#b26b00);background:var(--warnbg,rgba(200,130,0,.12));border-radius:8px;padding:10px 16px;margin:12px 0 20px}
 .rc-changes h3{margin:0 0 6px}
 .rc-changes ul{margin:4px 0;padding-left:22px}
-[data-chg]::after{content:attr(data-chg);display:inline-block;margin-left:.6em;padding:.1em .55em;border:1px solid var(--warn,#9a5b00);border-radius:999px;color:var(--warn,#9a5b00);background:var(--warnbg,#fff5e0);font:600 .6em/1.4 system-ui,sans-serif;vertical-align:middle}
-mark.rc-mark{background:var(--rc-warnbg,#fff5e0);color:inherit;border-bottom:2px solid var(--rc-warn,#9a5b00)}
+[data-chg]::after{content:attr(data-chg);display:inline-block;margin-left:.6em;padding:.1em .55em;border:1px solid var(--warn,#b26b00);border-radius:999px;color:var(--warn,#b26b00);background:var(--warnbg,rgba(200,130,0,.12));font:600 .6em/1.4 system-ui,sans-serif;vertical-align:middle}
+mark.rc-mark{background:var(--warnbg,rgba(200,130,0,.22));color:inherit;border-bottom:2px solid var(--warn,#b26b00)}
 @media print{#rcBtn,#rcBox,#rcToggle,#rcPanel{display:none!important}}
 </style>
 <script>

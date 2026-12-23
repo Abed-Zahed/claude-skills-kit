@@ -1,7 +1,10 @@
-<!-- report-comments widget v1 (2026-11-10). Paste this whole block just before </body> of any self-contained HTML report.
+<!-- report-comments widget v2 (2026-12-23). Paste this whole block just before </body> of any self-contained HTML report.
      Select text, click Comment, save. "Comments (n)" bottom right lists them, takes general notes, and copies all
      comments (section heading + quoted text + note) to paste back into the Claude Code session.
-     Comments persist per file in localStorage. Needs CSS variables optional: falls back to its own colours. -->
+     Comments persist per file AND per report version in localStorage: put <meta name="report-version" content="N">
+     in <head> and raise N on every update, so answered comments do not come back. No meta = one list per file (v1).
+     Also styles a "What changed" box (class rc-changes) and change tags on headings (data-chg="New in v2").
+     CSS variables optional: falls back to its own colours. -->
 <button id="rcBtn" type="button" hidden>Comment</button>
 <div id="rcBox" hidden>
   <div class="rc-q" id="rcQuote"></div>
@@ -10,7 +13,7 @@
 </div>
 <button id="rcToggle" type="button" title="Select text on the page to comment on it">Comments (<span id="rcCount">0</span>)</button>
 <aside id="rcPanel" hidden>
-  <div class="rc-row rc-head"><strong>Your comments</strong><button type="button" id="rcClose" class="rc-ghost">Close</button></div>
+  <div class="rc-row rc-head"><strong>Your comments <span id="rcVer" class="rc-s"></span></strong><button type="button" id="rcClose" class="rc-ghost">Close</button></div>
   <p class="rc-msg">Select text on the page and click Comment. When done, copy and paste into the Claude Code session.</p>
   <ol id="rcList"></ol>
   <textarea id="rcGeneral" rows="3" placeholder="General comment (not tied to a selection)"></textarea>
@@ -35,14 +38,20 @@
 #rcList{padding-left:20px;margin:8px 0}
 #rcList li{margin:8px 0;font-size:.92rem}
 #rcList .rc-s{color:var(--rc-mut);font-size:.8rem}
+#rcVer{color:var(--rc-mut);font-size:.8rem;font-weight:400}
 #rcList .rc-del{border:0;background:none;color:var(--rc-warn);padding:0 4px;font-size:.8rem;cursor:pointer}
 .rc-msg{font-size:.85rem;color:var(--rc-mut);margin:6px 0 0}
+.rc-changes{border-left:4px solid var(--warn,#9a5b00);background:var(--warnbg,#fff5e0);border-radius:8px;padding:10px 16px;margin:12px 0 20px}
+.rc-changes h3{margin:0 0 6px}
+.rc-changes ul{margin:4px 0;padding-left:22px}
+[data-chg]::after{content:attr(data-chg);display:inline-block;margin-left:.6em;padding:.1em .55em;border:1px solid var(--warn,#9a5b00);border-radius:999px;color:var(--warn,#9a5b00);background:var(--warnbg,#fff5e0);font:600 .6em/1.4 system-ui,sans-serif;vertical-align:middle}
 mark.rc-mark{background:var(--rc-warnbg,#fff5e0);color:inherit;border-bottom:2px solid var(--rc-warn,#9a5b00)}
 @media print{#rcBtn,#rcBox,#rcToggle,#rcPanel{display:none!important}}
 </style>
 <script>
 (function(){
-  var KEY='report-comments:'+location.pathname, items=[], pending=null;
+  var V=(document.querySelector('meta[name="report-version"]')||{}).content||'';
+  var KEY='report-comments:'+location.pathname+(V?'@v'+V:''), items=[], pending=null;  // new version = empty list
   var ROOT=document.querySelector('main')||document.body;
   var $=function(id){return document.getElementById(id)};
   try{items=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){items=[]}
@@ -94,7 +103,7 @@ mark.rc-mark{background:var(--rc-warnbg,#fff5e0);color:inherit;border-bottom:2px
     var n=$('rcGeneral').value.trim();if(!n)return;items.push({section:'General',quote:'',note:n});$('rcGeneral').value='';store();render();
   });
   function text(){
-    return 'My comments on "'+document.title+'" ('+decodeURIComponent(location.pathname.split('/').pop())+'):\n\n'+items.map(function(c,i){
+    return 'My comments on "'+document.title+'" ('+decodeURIComponent(location.pathname.split('/').pop())+(V?', version '+V:'')+'):\n\n'+items.map(function(c,i){
       return (i+1)+'. ['+c.section+']'+(c.quote?'\n   On: "'+c.quote.replace(/\s+/g,' ')+'"':'')+'\n   Comment: '+c.note}).join('\n\n');
   }
   $('rcCopy').addEventListener('click',function(){
@@ -106,6 +115,7 @@ mark.rc-mark{background:var(--rc-warnbg,#fff5e0);color:inherit;border-bottom:2px
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else fallback();
   });
   $('rcClear').addEventListener('click',function(){if(items.length&&confirm('Delete all '+items.length+' comments?')){items=[];store();render()}});
+  if(V)$('rcVer').textContent='(version '+V+')';
   render();
 })();
 </script>

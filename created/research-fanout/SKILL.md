@@ -32,7 +32,7 @@ One question in, one cited report out. Every claim in the report carries a sourc
 
 ## 3. Fan out (vanilla)
 - Fill [worker_prompt.md](worker_prompt.md) once per lane: the exact sub-question, the original question and constraints, output path `<run>/agent_<X>.md`, the run folder, a budget of about 25 tool calls, and the research rules. The research rules are the user's own research rules if their CLAUDE.md or a research skill defines them; otherwise "WebSearch to find, WebFetch to read, read files already in the run folder before fetching". Always add: "for GitHub data use the authenticated `gh` CLI, not the anonymous API" (the anonymous API rate-limits after a few lanes).
-- Dispatch with the Agent tool, `subagent_type: general-purpose`, `model: sonnet`, foreground, **at most 2 calls per message**. Wait for both, then send the next wave. Never mention waves to the user.
+- Dispatch with the Agent tool, `subagent_type: general-purpose`, `model: sonnet`, all lanes in one message (no parallel cap on Claude subagents). Never mention waves to the user.
 
 ## 4. Lane check and failures
 - After the fan-out, run `dedup_sources.py "<run>" --status` again.

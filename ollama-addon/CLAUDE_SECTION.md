@@ -12,11 +12,15 @@ Add any project rule that applies.
 
 | Category | Writer | Reviewer (never the writer) | Rigor | Rotate to (attempt 3) |
 |---|---|---|---|---|
-| Routine code, docs, research, scaffolding, Track A code tasks | `deepseek-v4.1-flash:cloud` | `glm-5.3:cloud` | R2 | `glm-5.3-flash:cloud` |
-| Boilerplate, reformatting, first-draft text | `deepseek-v4.1-flash:cloud` | inspect it yourself | R1 | `glm-5.3-flash:cloud` |
-| High-stakes code (security, 3+ files, migration, billing, payments) | `glm-5.3-flash:cloud` @ R3 | `deepseek-v4-pro:0813-cloud` | R3 | `deepseek-v4-pro:0813-cloud` |
-| Math, STEM, scoring, numeric correctness | `deepseek-v4-pro:0813-cloud` | `glm-5.3:cloud` | R3 | `glm-5.3-flash:cloud` |
-| Final review, testing verdicts, ticket review | n/a | `glm-5.3:cloud` (`deepseek-v4-pro` for math or migrations) | R3 | `deepseek-v4-pro:0813-cloud` |
+| Routine code, docs, research, scaffolding, Track A code tasks | `deepseek-v4.1-flash:1214-cloud` | `glm-5.4:cloud` think `high` | R2 | `gemini-helium-high` (agy), or `mimo-v2.6-pro:cloud` in unattended scripts |
+| Boilerplate, reformatting, first-draft text | `deepseek-v4.1-flash:1214-cloud` | inspect it yourself | R1 | `gemini-helium-high` (agy), or `mimo-v2.6-pro:cloud` in unattended scripts |
+| High-stakes code (security, 3+ files, migration, billing, payments) | `deepseek-v4.1-flash:1214-cloud` @ R3 | `glm-5.4:cloud` think `max` | R3 | `gemini-4-neon-high` (agy), or `mimo-v2.6-pro:cloud` in unattended scripts |
+| Math, STEM, scoring, numeric correctness | `deepseek-v4.1-flash:1214-cloud` @ R3 | `glm-5.4:cloud` think `max` | R3 | `gemini-helium-high` (agy), or `mimo-v2.6-pro:cloud` in unattended scripts |
+| Final review, testing verdicts, ticket review | n/a | `glm-5.4:cloud` think `max` | R3 | `gemini-helium-high` (agy), or `mimo-v2.6-pro:cloud` in unattended scripts |
+
+- **agy** is Google's Antigravity CLI, a separate install and sign-in. Without it, rotate to `mimo-v2.6-pro:cloud` in every row.
+- **Keep the date in the DeepSeek tag:** the bare `deepseek-v4.1-flash:cloud` tag runs an older version.
+- **GLM thinking cannot be turned off:** the levels are `low`, `high` and `max`.
 
 Rigor:
 - R1 mechanical: thinking off.
